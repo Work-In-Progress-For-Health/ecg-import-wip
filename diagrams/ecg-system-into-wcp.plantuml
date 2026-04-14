@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+start
+:ECG system runs on patient,
+and has real patient id;
+:ECG system may show results
+via a device screen and/or
+physical printer;
+if (Are we in a hospital with Karen sync?) then (no)
+:Some kind of GE process 
+runs to send ECG data to MUSE;
+:How does the clinician use MUSE? ;
+:Outcome: patient ECG is not tracked;
+stop
+else (yes)
+:Some kind of script/program
+runs on ECG device folder,
+and does wireless sync with WCP;
+:Outcome: patient ECG is tracked correctly;
+stop
+endif
+@enduml

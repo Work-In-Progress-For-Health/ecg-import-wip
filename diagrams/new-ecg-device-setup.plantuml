@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+start
+:Hospital purchases new MUSE ECG;
+:How does it get set up?
+Such as by in-hospital 
+digital services team?;
+if (Are we in a hospital with Karen-sync?) then (no)
+:Who sets up Karen-sync?
+Who verifies it?
+Who monitors it?
+How can we see it?;
+:Outcome: Karen-sync works;
+stop
+else (yes)
+:Who sets up device-to-MUSE?
+Who verifies it?
+Who monitors it?
+How can we see it?;
+:Outcome: device-to-MUSE works;
+stop
+endif
+@enduml

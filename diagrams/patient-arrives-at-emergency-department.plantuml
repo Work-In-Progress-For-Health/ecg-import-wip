@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+start
+-> Starting;
+:Patient arrives in emergency department;
+:Who identifies patient?
+Patient search vs. wristband vs. ECG stickers?;
+if (Know Id?) then (no)
+:ECG tech types 
+fake patient id
+into ECG system.
+This may be "999" and/or
+may use hospital-local id
+that isn't universal unique;
+:Does anyone reconcile
+fake patient id with
+real patient id?;
+:Outcome: patient ECG is not tracked;
+stop
+else (yes)
+:ECG tech types 
+real patient id 
+into ECG system;
+:Outcome: patient ECG is tracked correctly;
+stop
+endif
+@enduml

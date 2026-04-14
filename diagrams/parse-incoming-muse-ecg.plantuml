@@ -1,0 +1,36 @@
+@startuml
+skinparam monochrome true
+start
+:We want an API that can parse
+incoming ECG data from MUSE,
+such as to validate it;
+:How do we get example ECG data 
+from GE and/or from our hospitals?
+Aim for fake and/or anonymized and/or
+public-permission example ECG data.
+:How do we tee the production streams?
+Do we do it differently with Karen-sync?;
+:Validation with increasing-specificity;
+if (Is it a valid PDF/XML/DICOM file?) then (no)
+    :Warning: Invalid file;
+    stop
+endif
+if (Does it have any patient id?) then (no)
+    :Warning: Missing any patient id;
+    stop
+endif
+if (Does it have a real patient id?) then (no)
+    :Warning: Missing real patient id;
+    stop
+endif
+if (Does it have a valid ECG id?) then (no)
+    :Warning: Invalid ECG id;
+    stop
+endif
+if (Does it have a valid timestamp?) then (no)
+    :Warning: Invalid timestamp;
+    stop
+endif
+:Outcome: ECG data is valid;
+stop
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+start
+:Patient arrives for ongoing treatment;
+:Who identifies patient?;
+:Does patient get wristband
+and/or ECG stickers?;
+if (Know Id?) then (no)
+:ECG tech types 
+fake patient id
+into ECG system;
+:Does anyone reconcile
+fake patient id with
+real patient id?;
+:Outcome: patient ECG is not tracked;
+stop
+else (yes)
+:ECG tech types 
+real patient id 
+into ECG system;
+:ECG clinician reads ECG
+:Does this use Maqrquette 12SL?;
+:ECG clinician compares this ECG
+to previous ECGs;
+:Outcome: patient ECG is tracked correctly;
+stop
+endif
+@enduml
